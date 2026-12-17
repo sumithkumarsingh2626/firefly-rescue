@@ -1,0 +1,45 @@
+<title>Firefly Rescue</title>
+<meta name="claude:search" content="A retro 3D co-op maze game for all ages. Collect fireflies, dodge hopping frogs and reach the lantern house across 10 levels. Play solo or enter the same room code to play together.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap">
+<style>
+/* full-width night diorama: status, 3D stage with overlay menu, d-pad. Single night look by choice. */
+:root{--night:#0d1230;--glow:#ffe45e;--leaf:#2f8f6b;--text:#f4f1ff;--coral:#ff6f7d;color-scheme:dark}
+body{background:var(--night);color:var(--text);font-family:'Press Start 2P',monospace}
+main{max-width:640px;margin:0 auto;padding-block:10px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;align-items:center;gap:10px}
+h1{font-size:16px;margin:0;color:var(--glow);text-align:center;line-height:1.5;text-shadow:0 3px 0 #8a5a00}
+.bar{width:100%;display:flex;justify-content:space-between;gap:6px;font-size:9px;flex-wrap:wrap}
+#hearts{color:var(--coral)}
+#net{font-size:8px;color:#9fe8ff;min-height:12px;text-align:center;line-height:1.6}
+.stage{position:relative;width:100%;aspect-ratio:1;max-width:min(100%,64vh)}
+canvas{width:100%;height:100%;border:4px solid var(--leaf);box-sizing:border-box;touch-action:none;display:block;image-rendering:pixelated}
+[hidden]{display:none!important}
+#panel{position:absolute;inset:4px;background:rgba(9,12,36,.86);display:flex;flex-direction:column;align-items:center;justify-content:safe center;gap:12px;text-align:center;padding:10px;overflow:auto}
+#panel h2{font-size:12px;margin:0;color:var(--glow);line-height:1.6}
+#panel p{font-size:8px;margin:0;line-height:2;max-width:34ch}
+button,input{font:inherit;font-size:9px}
+button{color:var(--night);background:var(--glow);border:0;padding:11px 12px;box-shadow:0 4px 0 #b89a1f;cursor:pointer;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+button:active{transform:translateY(3px);box-shadow:0 1px 0 #b89a1f}
+button.alt{background:var(--text);box-shadow:0 4px 0 #8d89a8}
+input{width:13ch;padding:10px;text-align:center;text-transform:uppercase;background:var(--night);color:var(--text);border:3px solid var(--leaf)}
+button:focus-visible,input:focus-visible{outline:3px solid var(--coral);outline-offset:3px}
+.row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;align-items:center}
+.pad{display:grid;grid-template-columns:repeat(3,60px);grid-template-rows:repeat(2,48px);gap:8px;touch-action:none}
+.pad button{font-size:15px;padding:0;touch-action:none}
+#u{grid-column:2}#l{grid-column:1;grid-row:2}#d{grid-column:2;grid-row:2}#r{grid-column:3;grid-row:2}
+#wipe{position:absolute;inset:4px;background:#0d1230;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center;padding:12px;clip-path:circle(0% at 50% 50%);transition:clip-path .5s ease-in-out;pointer-events:none;z-index:3}
+#wipe.on{clip-path:circle(80% at 50% 50%);pointer-events:auto}
+.t1{font-size:22px;color:var(--glow);text-shadow:0 3px 0 #8a5a00}.t2{font-size:11px;line-height:1.6}.t3{font-size:8px;color:#9fe8ff;line-height:2;max-width:30ch;min-height:16px}
+#grid{display:grid;grid-template-columns:repeat(10,1fr);gap:4px;width:100%}
+#grid button{padding:7px 0;font-size:7px;box-shadow:0 2px 0 #b89a1f}
+#grid button:disabled{opacity:.3;cursor:default}
+#grid button.cur{background:var(--coral)}
+</style>
+<main>
+<h1>FIREFLY RESCUE 3D</h1>
+<div class="bar"><span id="lv">LEVEL 1/10</span><span id="ff">FLIES 0/0</span><span id="tm"></span><span id="hearts"></span></div>
+<div id="net">SOLO</div>
+<div class="stage"><canvas id="c" aria-label="3D game field"></canvas><div id="panel"></div><div id="wipe"><div class="t1"></div><div class="t2"></div><div class="t3"></div></div></div>
+<div class="pad"><button id="u" aria-label="Up">▲</button><button id="l" aria-label="Left">◀</button><button id="d" aria-label="Down">▼</button><button id="r" aria-label="Right">▶</button></div>
+<div class="row"><button class="alt" id="snd">SOUND ON</button><button class="alt" id="menu">MENU</button></div>
+</main>
